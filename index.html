@@ -2,77 +2,205 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
+
+    <title>Gilbert Young | Portfolio</title>
+
     <link rel="stylesheet" href="homestyle.css" />
+
+    <script src="indexPage.js" defer></script>
   </head>
-  <body>
-    <header class="container">
-      <div class="navcontainer">
-        <!-- <h2 class="logo">Gilbert Young</h2> -->
-        <nav class="nav1">
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="project.html">Projects</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-      </div>
+
+  <body id="top">
+    <!-- NAVIGATION -->
+    <header>
+      <a href="#top" class="brand"> Gilbert Young </a>
+
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+
+        <a href="#about">About</a>
+
+        <a href="#contact">Contact</a>
+
+        <a href="resume.html">Résumé</a>
+      </nav>
     </header>
-    <section class="firstPage">
-      <img id="TheFirstPageImage" class="FirstPageIcon"src="Images/IconImageVr2.png">
-      <div class="background-name">
-        GILBERT YOUNG&nbsp;&nbsp;&nbsp;
-        GILBERT YOUNG&nbsp;&nbsp;&nbsp;
-        GILBERT YOUNG
-      </div>
-    </section>
-    <section id="lowerconatiner"class="lowerconatiner">
-      <div class="mysection">
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero">
         <div class="intro">
-          <h4>Hi, I'm</h4>
-          <h1>Gilbert Young</h1>
-          <h2>
-            <span class="solution">Solution Engineering</span>,
-            <span class="ux">UX/UI Engineer</span>,
-            <span class="business">Product Management</span> &
-            <span class="web">Frontend/Full Stack Engineer</span>
-            <span class="aspirant">Aspirant</span>
-          </h2>
+          <div class="location">Toronto, Canada</div>
+
+          <h1>
+            I build<br />
+            <em>digital</em><br />
+            experiences.
+          </h1>
+
           <p>
-            A second year Digital Media Development student at York University, Lassonde
-            school of engineering with a passion for building technology that
-            combines software, design, and business.
+            I'm Gilbert Young, a Digital Media Development student at York
+            University. I build web apps and design the interfaces people use to
+            navigate them.
           </p>
-          <button onclick="window.location.href='project.html'" class="btn">View project -></button>
-          <button class="btn secondary">
-            <a href="Images/GilbertCV.png" download>
-              Download Resume
-            </a>
-          </button>
+
+          <div class="actions">
+            <a href="#work" class="button"> Explore my work </a>
+
+            <a href="resume.html" class="line"> View résumé </a>
+          </div>
         </div>
-        <div class="icon-images">
-          <img src="Images/newIcon.png" alt="My Icon" />
+
+        <!-- PROFILE IMAGE -->
+        <div class="portrait">
+          <img
+            src="Images/gilbert.png"
+            alt="Gilbert Young"
+            width="392"
+            height="467"
+          />
         </div>
-      </div>
-    </section>
-    <section class="container">
-      <div class="social-bar">
-        <a href="https://www.instagram.com/gilbert_lol____/" target="_blank">
-          <img src="Images/IGIcon.png" alt="Instagram Icon" />
-          <i class="fa-brands fa-IG"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/gilbert-young-2b72b5359" target="_blank">
-            <div class="LinkedInIcon">
-                <img src="Images/LinkedInIcon.png" alt="LinkedIn Icon" />
-                <i class="fa-brands fa-linkedin"></i>
+      </section>
+
+      <!-- PROJECT SECTION -->
+      <section id="work">
+        <h2>Selected work</h2>
+
+        <div class="projects">
+          <!-- GLOWLAB -->
+          <article>
+            <div class="art glow" aria-hidden="true"></div>
+
+            <div>
+              <h3>GlowLab</h3>
+
+              <p>A microscopy results platform. Third place at UnHack.</p>
+
+              <button data-detail="glow">View project</button>
             </div>
-        <a href="mailto:Hoyin0210@email.com">
-            <img src="Images/EmailIcon.png" alt="Email Icon" />
-          <i class="fa-solid fa-envelope"></i>
+          </article>
+
+          <!-- SPENDBETTER -->
+          <article>
+            <div class="art spend" aria-hidden="true"></div>
+
+            <div>
+              <h3>SpendBetter</h3>
+
+              <p>A web app for tracking spending and monthly budgets.</p>
+
+              <button data-detail="spend">View project</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="split">
+        <h2>About me</h2>
+
+        <div>
+          <p>
+            I study Digital Media Development at York University's Lassonde
+            School of Engineering. My background in game design shapes how I
+            think about feedback, movement and the choices people make on
+            screen.
+          </p>
+
+          <p>
+            During my internships at Approveage and urBurnt, I worked on
+            everything from back-end APIs to web interfaces. I'm especially
+            interested in front-end engineering and product design.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- CONTACT SECTION -->
+    <footer id="contact" class="split">
+      <h2>Let's talk.</h2>
+
+      <nav aria-label="Contact">
+        <a href="mailto:Hoyin0210@email.com"> Email </a>
+
+        <a
+          href="https://www.linkedin.com/in/gilbert-young-2b72b5359"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
         </a>
-      </div>
-    </section>
-    <script src="indexPage.js"></script>
+
+        <a
+          href="https://github.com/GilGil0210"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="https://www.instagram.com/gilbert_lol____/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+      </nav>
+    </footer>
+
+    <!-- MOVING NAME ANIMATION -->
+    <div class="ticker" aria-hidden="true">
+      <div>Gilbert Young ✳ Gilbert Young ✳&nbsp;</div>
+
+      <div>Gilbert Young ✳ Gilbert Young ✳&nbsp;</div>
+    </div>
+
+    <!-- GLOWLAB POPUP -->
+    <dialog id="glow" aria-labelledby="glow-title">
+      <div class="art glow"></div>
+
+      <h2 id="glow-title">GlowLab</h2>
+
+      <p>
+        Our team placed third at UnHack with a platform for sharing fluorescence
+        microscopy results. I built the image upload and management features and
+        helped design how lab staff score images, clinicians review results and
+        patients receive updates.
+      </p>
+
+      <p>Next.js · TypeScript · React · Tailwind CSS · IndexedDB</p>
+
+      <a class="line" href="mailto:Hoyin0210@email.com?subject=GlowLab">
+        Ask me about GlowLab
+      </a>
+
+      <form method="dialog">
+        <button>Close</button>
+      </form>
+    </dialog>
+
+    <!-- SPENDBETTER POPUP -->
+    <dialog id="spend" aria-labelledby="spend-title">
+      <div class="art spend"></div>
+
+      <h2 id="spend-title">SpendBetter</h2>
+
+      <p>
+        I built a dashboard where users can log transactions, filter purchases
+        and compare spending by category against monthly budgets.
+      </p>
+
+      <p>
+        I moved the data from browser storage to a Node.js and Express API
+        backed by MongoDB, with JWT authentication for individual accounts.
+      </p>
+
+      <form method="dialog">
+        <button>Close</button>
+      </form>
+    </dialog>
   </body>
 </html>

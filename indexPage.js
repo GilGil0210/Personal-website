@@ -1,18 +1,47 @@
-const heroImage = document.getElementById("TheFirstPageImage");
+// Find all project buttons
+const projectButtons = document.querySelectorAll("[data-detail]");
 
-window.addEventListener("scroll",() => {
-    const scrollY = window.scrollY;
 
-    const opacity = Math.max(1 - scrollY/ 500, 0);
+// Loop through every project button
+projectButtons.forEach((button) => {
 
-    heroImage.style.opacity = opacity;
-})
+    // Get the corresponding project popup
+    const dialog = document.getElementById(
+        button.dataset.detail
+    );
 
-const wholeContainer = document.getElementById("lowerconatiner");
-window.addEventListener("scroll",() => {
-    const scrollY = window.scrollY;
 
-    const opacity = Math.max(scrollY/ 1000, 0);
+    // Open the popup when clicking the project
+    button.addEventListener("click", () => {
 
-    lowerconatiner.style.opacity = opacity;
-})
+        dialog.showModal();
+
+    });
+
+
+    // Close the popup when clicking outside
+    dialog.addEventListener("click", (event) => {
+
+        const rect = dialog.getBoundingClientRect();
+
+        const outsideLeft = event.clientX < rect.left;
+
+        const outsideRight = event.clientX > rect.right;
+
+        const outsideTop = event.clientY < rect.top;
+
+        const outsideBottom = event.clientY > rect.bottom;
+
+
+        if (
+            outsideLeft ||
+            outsideRight ||
+            outsideTop ||
+            outsideBottom
+        ) {
+            dialog.close();
+        }
+
+    });
+
+});

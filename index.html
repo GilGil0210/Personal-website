@@ -42,7 +42,7 @@
 
           <p>
             I'm Gilbert Young, a Digital Media Development student at York
-            University Lassonde School of Engineering. I build web apps and
+            University's Lassonde School of Engineering. I build web apps and
             design the interfaces people use to navigate them.
           </p>
 
@@ -69,29 +69,47 @@
         <h2>Selected work</h2>
 
         <div class="projects">
-          <!-- GLOWLAB -->
+          <!-- GLOWLAB PROJECT -->
           <article>
-            <div class="art glow" aria-hidden="true"></div>
+            <div class="art glow">
+              <img
+                src="Images/1794339741927.jpeg"
+                alt="GlowLab Website"
+                loading="lazy"
+              />
+            </div>
 
-            <div>
+            <div class="project-info">
               <h3>GlowLab</h3>
 
-              <p>A microscopy results platform. Third place at UnHack.</p>
+              <p>
+                A fluorescence microscopy results platform. Third place at
+                UnHack.
+              </p>
 
-              <button data-detail="glow">View project</button>
+              <button type="button" data-detail="glow">View project</button>
             </div>
           </article>
 
-          <!-- SPENDBETTER -->
+          <!-- URBURNT PROJECT -->
           <article>
-            <div class="art spend" aria-hidden="true"></div>
+            <div class="art urburnt">
+              <img
+                src="Images/urBurnt.png"
+                alt="urBurnt Website"
+                loading="lazy"
+              />
+            </div>
 
-            <div>
-              <h3>SpendBetter</h3>
+            <div class="project-info">
+              <h3>urBurnt</h3>
 
-              <p>A web app for tracking spending and monthly budgets.</p>
+              <p>
+                An AI-powered cooking platform for recipe discovery and meal
+                planning.
+              </p>
 
-              <button data-detail="spend">View project</button>
+              <button type="button" data-detail="urburnt">View project</button>
             </div>
           </article>
         </div>
@@ -110,9 +128,9 @@
           </p>
 
           <p>
-            During my internships at Approveage and urBurnt, I worked on
-            everything from back-end APIs to web interfaces. I'm especially
-            interested in front-end engineering and product design.
+            During my internship at urBurnt, I worked on everything from
+            back-end APIs to web interfaces. I'm especially interested in
+            full-stack engineering and product design.
           </p>
         </div>
       </section>
@@ -158,11 +176,18 @@
       <div>Gilbert Young ✳ Gilbert Young ✳&nbsp;</div>
     </div>
 
-    <!-- GLOWLAB POPUP -->
+    <!-- ==================================
+         GLOWLAB POPUP
+    =================================== -->
+
     <dialog id="glow" aria-labelledby="glow-title">
-      <div class="art glow"></div>
+      <div class="art glow">
+        <img src="Images/1794339741927.jpeg" alt="GlowLab Website" />
+      </div>
 
       <h2 id="glow-title">GlowLab</h2>
+
+      <p class="project-role">3rd Place — UnHack Hackathon</p>
 
       <p>
         Our team placed third at UnHack with a platform for sharing fluorescence
@@ -171,7 +196,15 @@
         patients receive updates.
       </p>
 
-      <p>Next.js · TypeScript · React · Tailwind CSS · IndexedDB</p>
+      <h4>Technologies</h4>
+
+      <div class="tech-stack">
+        <span>Next.js</span>
+        <span>TypeScript</span>
+        <span>React</span>
+        <span>Tailwind CSS</span>
+        <span>IndexedDB</span>
+      </div>
 
       <a class="line" href="mailto:Hoyin0210@email.com?subject=GlowLab">
         Ask me about GlowLab
@@ -182,21 +215,49 @@
       </form>
     </dialog>
 
-    <!-- SPENDBETTER POPUP -->
-    <dialog id="spend" aria-labelledby="spend-title">
-      <div class="art spend"></div>
+    <!-- ==================================
+         URBURNT POPUP
+    =================================== -->
 
-      <h2 id="spend-title">SpendBetter</h2>
+    <dialog id="urburnt" aria-labelledby="urburnt-title">
+      <div class="art urburnt">
+        <img src="Images/urburnt.png" alt="urBurnt Website" />
+      </div>
+
+      <h2 id="urburnt-title">urBurnt</h2>
+
+      <p class="project-role">Web Developer Intern</p>
+
+      <p>January 2026 – June 2026</p>
 
       <p>
-        I built a dashboard where users can log transactions, filter purchases
-        and compare spending by category against monthly budgets.
+        urBurnt is an AI-powered cooking platform designed to simplify recipe
+        discovery and meal planning.
       </p>
 
       <p>
-        I moved the data from browser storage to a Node.js and Express API
-        backed by MongoDB, with JWT authentication for individual accounts.
+        During my internship, I developed responsive web interfaces, translated
+        Figma prototypes into functional webpages and collaborated with the team
+        to improve navigation and user experience across desktop and mobile
+        devices.
       </p>
+
+      <p>
+        I also supported digital marketing initiatives through content creation,
+        social media promotion and brand awareness.
+      </p>
+
+      <h4>Technologies</h4>
+
+      <div class="tech-stack">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>Tailwind CSS</span>
+        <span>Figma</span>
+      </div>
+
+      <a href="urBurntPage.html" class="line"> View full project </a>
 
       <form method="dialog">
         <button>Close</button>

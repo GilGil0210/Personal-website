@@ -1,25 +1,52 @@
-// Find all project buttons
+// =====================================
+// SELECT ALL PROJECT BUTTONS
+// =====================================
+
 const projectButtons = document.querySelectorAll("[data-detail]");
 
 
-// Loop through every project button
+// =====================================
+// PROJECT POPUP FUNCTIONALITY
+// =====================================
+
 projectButtons.forEach((button) => {
 
-    // Get the corresponding project popup
-    const dialog = document.getElementById(
-        button.dataset.detail
-    );
+    // Get the corresponding popup ID
+
+    const projectID = button.dataset.detail;
 
 
-    // Open the popup when clicking the project
+    // Find the corresponding dialog
+
+    const dialog = document.getElementById(projectID);
+
+
+    // Skip if the dialog does not exist
+
+    if (!dialog) {
+        return;
+    }
+
+
+    // =====================================
+    // OPEN PROJECT POPUP
+    // =====================================
+
     button.addEventListener("click", () => {
 
         dialog.showModal();
 
+        // Reset popup scroll position
+
+        dialog.scrollTop = 0;
+
     });
 
 
-    // Close the popup when clicking outside
+    // =====================================
+    // CLOSE POPUP WHEN CLICKING OUTSIDE
+    // =====================================
+
     dialog.addEventListener("click", (event) => {
 
         const rect = dialog.getBoundingClientRect();
@@ -39,7 +66,9 @@ projectButtons.forEach((button) => {
             outsideTop ||
             outsideBottom
         ) {
+
             dialog.close();
+
         }
 
     });

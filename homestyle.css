@@ -17,6 +17,7 @@
 
 body {
     width: min(90%, 1400px);
+
     margin: auto;
 
     background: var(--paper);
@@ -30,6 +31,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p {
     margin: 0;
 }
@@ -38,6 +40,7 @@ a,
 button {
     color: inherit;
     font: inherit;
+
     cursor: pointer;
     text-decoration: none;
 
@@ -48,10 +51,12 @@ button {
 
 button {
     background: none;
+
     border: none;
     padding: 0;
 
     color: var(--teal);
+
     font-weight: 600;
 }
 
@@ -83,6 +88,7 @@ nav,
     align-items: center;
 
     gap: clamp(18px, 2.6vw, 44px);
+
     flex-wrap: wrap;
 }
 
@@ -102,6 +108,7 @@ header {
 
 .brand {
     font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+
     font-weight: 800;
 
     letter-spacing: -0.04em;
@@ -157,6 +164,10 @@ nav a:hover::after {
     padding: clamp(46px, 4.3vw, 75px) 2.5%;
 }
 
+.intro {
+    min-width: 0;
+}
+
 .location {
     font-size: 0.9rem;
     font-weight: 600;
@@ -166,6 +177,7 @@ nav a:hover::after {
 
 h1 {
     font-size: clamp(3.4rem, 6.35vw, 6.3rem);
+
     font-weight: 800;
 
     letter-spacing: -0.073em;
@@ -176,6 +188,7 @@ h1 {
 
 h1 em {
     color: var(--teal);
+
     font-style: italic;
 }
 
@@ -190,7 +203,7 @@ p {
 
 
 /* =====================================
-   BUTTONS
+   BUTTON STYLES
 ===================================== */
 
 .actions {
@@ -207,11 +220,17 @@ p {
     padding: 0.9em 1.6em;
 
     border-radius: 8px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
 }
 
 .button:hover {
     background: var(--teal);
     color: white;
+
+    transform: translateY(-3px);
 }
 
 
@@ -254,7 +273,7 @@ p {
 }
 
 
-/* Your actual photograph */
+/* Profile photograph */
 
 .portrait img {
     width: 61%;
@@ -270,11 +289,9 @@ p {
         transform 0.5s ease;
 }
 
-
-/* Reveal original photo color on hover */
-
 .portrait img:hover {
     filter: grayscale(0%);
+
     transform: scale(1.03);
 }
 
@@ -316,7 +333,7 @@ h2 {
 .projects {
     display: grid;
 
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 2vw;
 
@@ -324,12 +341,14 @@ h2 {
 }
 
 
-/* Project cards */
+/* =====================================
+   PROJECT CARDS
+===================================== */
 
 article {
     display: grid;
 
-    grid-template-columns: 43% 1fr;
+    grid-template-columns: 43% minmax(0, 1fr);
 
     align-items: center;
 
@@ -344,17 +363,20 @@ article {
 
     transition:
         transform 0.3s ease,
-        border-color 0.3s ease;
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 article:hover {
     border-color: var(--teal);
 
     transform: translateY(-5px);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
 
-/* Makes the entire project card clickable */
+/* Make the entire card clickable */
 
 article button::after {
     content: "";
@@ -362,6 +384,15 @@ article button::after {
     position: absolute;
 
     inset: 0;
+
+    z-index: 2;
+}
+
+
+/* Project information */
+
+.project-info {
+    min-width: 0;
 }
 
 h3 {
@@ -380,117 +411,73 @@ article p {
 
 
 /* =====================================
-   PROJECT THUMBNAILS
+   PROJECT IMAGES
+
+   Applies to GlowLab and urBurnt
 ===================================== */
 
 .art {
-    min-height: 165px;
-    height: 100%;
+    position: relative;
+
+    width: 100%;
 
     border-radius: 8px;
 
     overflow: hidden;
 
-    position: relative;
+    background-color: #e5ebe8;
 }
 
 
-/* GlowLab background */
+/* Project thumbnail container */
+
+article .art {
+    width: 100%;
+    height: 100%;
+
+    min-height: 165px;
+}
+
+
+/* Project thumbnail image */
+
+article .art img {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+
+/* Image zoom animation */
+
+article:hover .art img {
+    transform: scale(1.08);
+}
+
+
+/* Individual project backgrounds */
 
 .glow {
-    background:
-
-        radial-gradient(
-            ellipse at 25% 70%,
-            #d5fff5 1%,
-            #70d8bb 3%,
-            #1c6a5b 9%,
-            transparent 18%
-        ),
-
-        radial-gradient(
-            ellipse at 78% 26%,
-            #bcfce9,
-            #2c967e 5%,
-            transparent 14%
-        ),
-
-        radial-gradient(
-            circle at 49% 38%,
-            #c2faea 1%,
-            #509b88 5%,
-            #07372f 15%,
-            #74d9bc 16%,
-            transparent 18%
-        ),
-
-        radial-gradient(
-            ellipse at 84% 92%,
-            #98edd8,
-            #306d60 15%,
-            transparent 30%
-        ),
-
-        #0d362f;
+    background-color: #e5ebe8;
 }
 
-.glow::after {
-    content: "";
-
-    position: absolute;
-
-    inset: -20%;
-
-    background:
-        radial-gradient(
-            #a4ffec 4%,
-            transparent 14%
-        ) 0 0 / 17px 23px;
-
-    opacity: 0.32;
-
-    transform: rotate(-23deg);
-}
-
-
-/* SpendBetter background */
-
-.spend {
-    background: linear-gradient(
-        130deg,
-        #dceae4,
-        #93b5ac
-    );
-}
-
-.spend::before {
-    content: "";
-
-    position: absolute;
-
-    width: 18%;
-    height: 90%;
-
-    bottom: -55%;
-    left: 10%;
-
-    background: linear-gradient(
-        110deg,
-        #558c7f,
-        #164942
-    );
-
-    box-shadow:
-        4vw -2vw #397065,
-        8vw -4vw #26584f,
-        12vw -6vw #134339;
-
-    transform: skewY(15deg);
+.urburnt {
+    background-color: #f0e9df;
 }
 
 
 /* =====================================
-   ABOUT AND CONTACT
+   ABOUT SECTION
 ===================================== */
 
 .split {
@@ -503,6 +490,23 @@ article p {
 .resume p,
 dialog p {
     margin-top: 1rem;
+}
+
+
+/* =====================================
+   CONTACT SECTION
+===================================== */
+
+#contact nav {
+    align-items: center;
+}
+
+#contact a {
+    font-weight: 500;
+}
+
+#contact a:hover {
+    color: var(--teal);
 }
 
 
@@ -557,6 +561,10 @@ dialog p {
 dialog {
     width: min(92%, 540px);
 
+    max-height: 90vh;
+
+    overflow-y: auto;
+
     background: var(--paper);
     color: inherit;
 
@@ -566,23 +574,171 @@ dialog {
     padding: 28px;
 }
 
+
+/* Popup opening animation */
+
+dialog[open] {
+    animation: popupAnimation 0.3s ease;
+}
+
+@keyframes popupAnimation {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* Background blur */
+
 dialog::backdrop {
-    background: #10221ec4;
+    background: rgba(16, 34, 30, 0.75);
 
     backdrop-filter: blur(5px);
+
+    -webkit-backdrop-filter: blur(5px);
 }
+
+
+/* Prevent background scrolling */
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+
+/* =====================================
+   PROJECT POPUP IMAGES
+===================================== */
 
 dialog .art {
-    height: 170px;
+    width: 100%;
+
+    height: auto;
+
+    aspect-ratio: 16 / 9;
 
     margin-bottom: 24px;
+
+    border-radius: 10px;
+
+    overflow: hidden;
 }
 
-dialog a,
-dialog form {
+dialog .art img {
     display: block;
 
-    margin-top: 20px;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* =====================================
+   PROJECT POPUP INFORMATION
+===================================== */
+
+dialog h2 {
+    font-size: 2.3rem;
+
+    letter-spacing: -0.05em;
+}
+
+dialog h4 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+
+    font-size: 1.1rem;
+}
+
+dialog p {
+    font-size: 1rem;
+
+    line-height: 1.6;
+}
+
+.project-role {
+    color: var(--teal);
+
+    font-weight: 700;
+}
+
+
+/* =====================================
+   TECHNOLOGY TAGS
+===================================== */
+
+.tech-stack {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+.tech-stack span {
+    display: inline-block;
+
+    background-color: #e1ebe6;
+
+    color: var(--teal);
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* Popup links */
+
+dialog a {
+    display: inline-block;
+
+    margin-top: 10px;
+
+    color: var(--teal);
+
+    font-weight: 600;
+}
+
+dialog form {
+    margin-top: 24px;
+}
+
+
+/* Popup close button */
+
+dialog form button {
+    background-color: var(--ink);
+    color: white;
+
+    padding: 12px 24px;
+
+    border-radius: 8px;
+
+    transition: background-color 0.3s ease;
+}
+
+dialog form button:hover {
+    background-color: var(--teal);
+
+    text-decoration: none;
 }
 
 
@@ -621,14 +777,17 @@ dialog form {
 
     .projects {
         grid-template-columns: 1fr;
+
+        gap: 20px;
     }
 
     article {
-        grid-template-columns: 37% 1fr;
+        grid-template-columns: 37% minmax(0, 1fr);
     }
 
     .actions {
         font-size: 1rem;
+
         gap: 16px;
     }
 
@@ -682,15 +841,65 @@ dialog form {
         gap: 14px;
     }
 
+    article .art {
+        height: auto;
+
+        min-height: 0;
+
+        aspect-ratio: 16 / 9;
+    }
+
+    .project-info {
+        padding: 4px;
+    }
+
     .ticker {
         font-size: 10vw;
     }
 
-    .spend::before {
-        box-shadow:
-            17vw -7vw #397065,
-            34vw -14vw #26584f,
-            51vw -21vw #134339;
+    dialog {
+        padding: 20px;
+    }
+
+    dialog h2 {
+        font-size: 2rem;
+    }
+
+    .tech-stack {
+        gap: 6px;
+    }
+
+    .tech-stack span {
+        font-size: 0.8rem;
+    }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE DEVICES
+===================================== */
+
+@media (max-width: 400px) {
+
+    nav {
+        gap: 14px;
+
+        font-size: 0.9rem;
+    }
+
+    h1 {
+        font-size: 13vw;
+    }
+
+    .actions {
+        gap: 14px;
+
+        font-size: 0.9rem;
+    }
+
+    .button {
+        padding: 12px 16px;
     }
 
 }

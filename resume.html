@@ -7,77 +7,672 @@
 
     <title>Gilbert Young | Résumé</title>
 
-    <link rel="stylesheet" href="homestyle.css" />
+    <style>
+      /* =====================================
+           GLOBAL STYLES
+        ===================================== */
+
+      * {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --paper: #f8f7f2;
+        --ink: #191b19;
+        --teal: #225e54;
+        --secondary: #515d57;
+        --rule: 1px solid #bdc6bd;
+
+        scroll-behavior: smooth;
+      }
+
+      body {
+        width: min(90%, 940px);
+
+        margin: auto;
+
+        padding-bottom: 4rem;
+
+        background: var(--paper);
+        color: var(--ink);
+
+        font-family: "Helvetica Neue", Arial, sans-serif;
+
+        font-size: 1.04rem;
+        line-height: 1.52;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul {
+        margin: 0;
+      }
+
+      a {
+        color: var(--teal);
+
+        text-decoration: underline;
+        text-underline-offset: 4px;
+
+        transition: color 0.3s ease;
+      }
+
+      a:hover {
+        color: var(--ink);
+      }
+
+      /* =====================================
+           NAVIGATION
+        ===================================== */
+
+      header {
+        display: flex;
+
+        justify-content: space-between;
+        align-items: center;
+
+        flex-wrap: wrap;
+
+        gap: 15px;
+
+        padding: 20px 0;
+
+        border-bottom: var(--rule);
+      }
+
+      header a {
+        font-weight: 600;
+
+        text-decoration: none;
+
+        color: var(--ink);
+      }
+
+      header a:hover {
+        color: var(--teal);
+      }
+
+      button {
+        background-color: var(--ink);
+
+        color: white;
+
+        font: inherit;
+        font-weight: 600;
+
+        border: none;
+        border-radius: 8px;
+
+        padding: 12px 22px;
+
+        cursor: pointer;
+
+        transition:
+          background-color 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      button:hover {
+        background-color: var(--teal);
+
+        transform: translateY(-3px);
+      }
+
+      /* =====================================
+           PERSONAL INFORMATION
+        ===================================== */
+
+      .intro {
+        padding: 3rem 0 2rem;
+      }
+
+      h1 {
+        font-size: clamp(2.8rem, 8vw, 5rem);
+
+        font-weight: 800;
+
+        letter-spacing: -0.07em;
+
+        line-height: 1.05;
+      }
+
+      h1 span {
+        color: var(--teal);
+      }
+
+      nav {
+        display: flex;
+
+        align-items: center;
+
+        flex-wrap: wrap;
+
+        gap: 10px 22px;
+
+        margin-top: 1rem;
+
+        overflow-wrap: anywhere;
+      }
+
+      nav a {
+        font-weight: 500;
+      }
+
+      /* =====================================
+           RESUME SECTIONS
+        ===================================== */
+
+      section {
+        padding: 1.5rem 0;
+
+        border-top: var(--rule);
+      }
+
+      h2 {
+        font-size: 1.65rem;
+
+        font-weight: 700;
+
+        letter-spacing: -0.04em;
+
+        color: var(--teal);
+
+        margin-bottom: 0.8rem;
+      }
+
+      h3 {
+        font-size: 1.2rem;
+
+        font-weight: 700;
+
+        letter-spacing: -0.02em;
+      }
+
+      article + article {
+        margin-top: 1.4rem;
+      }
+
+      .row {
+        display: flex;
+
+        justify-content: space-between;
+        align-items: baseline;
+
+        flex-wrap: wrap;
+
+        gap: 8px 20px;
+      }
+
+      .row span,
+      .meta {
+        color: var(--secondary);
+
+        font-size: 0.94em;
+      }
+
+      .meta {
+        margin-top: 4px;
+      }
+
+      /* =====================================
+           BULLET POINTS
+        ===================================== */
+
+      ul {
+        padding-left: 1.2em;
+
+        margin-top: 0.55rem;
+      }
+
+      li + li {
+        margin-top: 0.4rem;
+      }
+
+      li::marker {
+        color: var(--teal);
+      }
+
+      /* =====================================
+           TECHNICAL SKILLS
+        ===================================== */
+
+      .skills p + p {
+        margin-top: 0.5rem;
+      }
+
+      .skills strong {
+        color: var(--ink);
+
+        font-weight: 700;
+      }
+
+      /* =====================================
+           MOBILE RESPONSIVE DESIGN
+        ===================================== */
+
+      @media (max-width: 620px) {
+        .row {
+          display: grid;
+
+          gap: 5px;
+        }
+
+        nav {
+          gap: 10px 16px;
+        }
+
+        .intro {
+          padding: 2rem 0;
+        }
+
+        h1 {
+          font-size: 3rem;
+        }
+
+        h2 {
+          font-size: 1.5rem;
+        }
+
+        h3 {
+          font-size: 1.1rem;
+        }
+
+        body {
+          font-size: 1rem;
+        }
+
+        button {
+          padding: 10px 16px;
+
+          font-size: 0.9rem;
+        }
+
+        section {
+          padding: 1.3rem 0;
+        }
+      }
+
+      /* =====================================
+           PRINT AND SAVE PDF
+        ===================================== */
+
+      @page {
+        size: letter;
+
+        margin: 0.5in 0.6in;
+      }
+
+      @media print {
+        header {
+          display: none;
+        }
+
+        body {
+          width: 100%;
+
+          max-width: none;
+
+          margin: 0;
+          padding: 0;
+
+          background: white;
+
+          font-size: 10pt;
+
+          line-height: 1.25;
+
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+
+        .intro {
+          padding: 0 0 9pt;
+        }
+
+        h1 {
+          font-size: 28pt;
+        }
+
+        nav {
+          margin-top: 5pt;
+
+          gap: 12pt;
+        }
+
+        h2 {
+          font-size: 14pt;
+
+          margin-bottom: 4pt;
+        }
+
+        h3 {
+          font-size: 11pt;
+        }
+
+        .row {
+          display: flex;
+
+          gap: 2pt;
+
+          justify-content: space-between;
+        }
+
+        section {
+          padding: 7pt 0;
+        }
+
+        article + article {
+          margin-top: 7pt;
+        }
+
+        ul {
+          margin-top: 3pt;
+        }
+
+        li + li,
+        .skills p + p {
+          margin-top: 2pt;
+        }
+
+        article {
+          break-inside: avoid;
+        }
+
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+      }
+    </style>
   </head>
 
-  <body class="resume">
+  <body>
+    <!-- NAVIGATION -->
     <header>
-      <a href="index.html"> Portfolio </a>
+      <a href="index.html"> ← Back to portfolio </a>
 
       <button onclick="window.print()">Print / Save PDF</button>
     </header>
 
     <main>
-      <h1>Gilbert Young</h1>
+      <!-- PERSONAL INFORMATION -->
+      <div class="intro">
+        <h1>Gilbert Young<span>.</span></h1>
 
-      <p>
-        Toronto, ON ·
+        <nav aria-label="Contact">
+          <span>Toronto, ON</span>
 
-        <a
-          class="line"
-          href="https://www.linkedin.com/in/gilbert-young-2b72b5359"
-        >
-          LinkedIn
-        </a>
-      </p>
+          <a href="mailto:Hoyin0210@gmail.com"> Hoyin0210@gmail.com </a>
 
-      <!-- EXPERIENCE -->
-      <section>
-        <h2>Experience</h2>
+          <a
+            href="https://www.linkedin.com/in/gilbert-young-2b72b5359/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
 
-        <h3>urBurnt · Web Developer Intern</h3>
+          <a
+            href="https://github.com/GilGil0210"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+      </div>
 
-        <p>Toronto · January – June 2026</p>
+      <!-- =====================================
+             EDUCATION
+        ====================================== -->
 
-        <p>
-          Translated Figma prototypes into responsive recipe discovery and meal
-          planning interfaces using JavaScript, HTML and Tailwind CSS.
-        </p>
-
-        <h3>Approveage · Software Engineer Intern</h3>
-
-        <p>Waterloo · May – September 2025</p>
-
-        <p>
-          Built APIs with Node.js, TypeScript and MongoDB. Implemented city
-          search retries and caching to reduce external API calls from over 20
-          to 3. Integrated push notifications through Firebase Cloud Messaging.
-        </p>
-      </section>
-
-      <!-- PROJECTS -->
-      <section>
-        <h2>Projects</h2>
-
-        <p>
-          <strong>SpendBetter</strong> · Built an expense tracker with
-          transaction filters, category charts and monthly budgets using
-          Express, MongoDB and JavaScript.
-        </p>
-
-        <p>
-          <strong>GlowLab</strong> · Built microscopy image uploads and review
-          workflows for a prototype that placed third at UnHack.
-        </p>
-      </section>
-
-      <!-- EDUCATION -->
       <section>
         <h2>Education</h2>
 
-        <p>York University · Digital Media Development, in progress</p>
+        <!-- YORK UNIVERSITY -->
+        <article>
+          <div class="row">
+            <h3>York University · Lassonde School of Engineering</h3>
 
-        <p>Conestoga College · Game Design Diploma, 2025</p>
+            <span> Sep 2025 – May 2029 (Expected) </span>
+          </div>
+
+          <p class="meta">Digital Media Development · North York, ON</p>
+
+          <p>GPA: 3.3/4.0</p>
+        </article>
+
+        <!-- CONESTOGA COLLEGE -->
+        <article>
+          <div class="row">
+            <h3>Conestoga College</h3>
+
+            <span> Sep 2023 – May 2025 </span>
+          </div>
+
+          <p class="meta">Game Design · Kitchener, ON</p>
+
+          <p>High Distinction | GPA: 3.6/4.0</p>
+        </article>
+      </section>
+
+      <!-- =====================================
+             WORK EXPERIENCE
+        ====================================== -->
+
+      <section>
+        <h2>Work Experience</h2>
+
+        <!-- URBURNT -->
+        <article>
+          <div class="row">
+            <h3>
+              <a
+                href="https://www.unburntapp.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                urBurnt
+              </a>
+
+              · Web Developer Intern
+            </h3>
+
+            <span> Jan 2026 – Jun 2026 </span>
+          </div>
+
+          <p class="meta">Toronto, ON</p>
+
+          <ul>
+            <li>
+              Developed and maintained frontend interfaces for an AI-powered
+              cooking platform using JavaScript, HTML5, CSS3 and Tailwind CSS,
+              enabling users to discover recipes and plan meals.
+            </li>
+
+            <li>
+              Translated Figma wireframes and high-fidelity prototypes into
+              functional web interfaces using responsive layouts and reusable UI
+              components across desktop and mobile devices.
+            </li>
+
+            <li>
+              Refined frontend navigation, interactive elements and user
+              workflows to improve usability, accessibility and the overall user
+              experience.
+            </li>
+
+            <li>
+              Collaborated with a cross-functional development team to implement
+              product requirements and refine application features based on user
+              feedback and usability research.
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- =====================================
+             PROJECTS
+        ====================================== -->
+
+      <section>
+        <h2>Projects</h2>
+
+        <!-- GLOWLAB -->
+        <article>
+          <div class="row">
+            <h3>GlowLab · 3rd Place at UnHack</h3>
+
+            <a
+              href="https://github.com/GilGil0210/GlowLab"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+          </div>
+
+          <p class="meta">
+            Next.js · TypeScript · React · Tailwind CSS · IndexedDB
+          </p>
+
+          <ul>
+            <li>
+              Developed a fluorescence microscopy results platform connecting
+              laboratory technicians, pathologists, doctors and patients through
+              a centralized results management system.
+            </li>
+
+            <li>
+              Built microscopy image upload and management features alongside
+              multi-role workflows for laboratory scoring, result review and
+              patient communication.
+            </li>
+
+            <li>
+              Achieved third place at UnHack for developing a healthcare
+              technology prototype.
+            </li>
+          </ul>
+        </article>
+
+        <!-- LARPDIN -->
+        <article>
+          <div class="row">
+            <h3>LarpdIn</h3>
+
+            <a
+              href="https://github.com/GilGil0210/larpdIn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+          </div>
+
+          <p class="meta">
+            TypeScript · React · Chrome Extension API · Node.js · Express ·
+            CoDev
+          </p>
+
+          <ul>
+            <li>
+              Developed an AI-powered Chrome extension that generates and
+              manages alternative professional personas using profile
+              information and custom prompts.
+            </li>
+
+            <li>
+              Built a React and TypeScript side panel with LinkedIn profile
+              scanning, AI persona generation, customization and one-click
+              profile switching.
+            </li>
+
+            <li>
+              Integrated a Node.js backend with CoDev to generate structured
+              persona recommendations through API requests.
+            </li>
+
+            <li>
+              Implemented local persona storage, original profile snapshots and
+              restoration functionality to support switching between
+              professional profiles.
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- =====================================
+             CERTIFICATIONS
+        ====================================== -->
+
+      <section>
+        <h2>Certifications</h2>
+
+        <article>
+          <div class="row">
+            <h3>
+              <a
+                href="https://www.theforage.com/completion-certificates/8eNRcRqBZM9HLvwGw/2jxESPvorR7fmypXj_8eNRcRqBZM9HLvwGw_6aa724ca381a214bb1b37f3f_1790379407206_completion_certificate.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Technology Software Development Job Simulation
+              </a>
+            </h3>
+
+            <span>September 2026</span>
+          </div>
+
+          <p class="meta">Citi · Forage</p>
+        </article>
+      </section>
+
+      <!-- =====================================
+             TECHNICAL SKILLS
+        ====================================== -->
+
+      <section class="skills">
+        <h2>Technical Skills</h2>
+
+        <p>
+          <strong>Languages:</strong>
+          Java, Python, TypeScript, JavaScript, C++, C#, SQL, HTML5, CSS3
+        </p>
+
+        <p>
+          <strong>Frontend:</strong>
+          React.js, Next.js, Tailwind CSS, p5.js, Chrome Extension API
+        </p>
+
+        <p>
+          <strong>Backend:</strong>
+          Node.js, Express.js, REST APIs, JWT, AI API Integration
+        </p>
+
+        <p>
+          <strong>Databases:</strong>
+          MongoDB, MySQL, Firebase, IndexedDB
+        </p>
+
+        <p>
+          <strong>Developer Tools:</strong>
+          Git, GitHub, VS Code, Unity, Render
+        </p>
+
+        <p>
+          <strong>Design Tools:</strong>
+          Figma, Blender, Adobe Creative Suite
+        </p>
+
+        <p>
+          <strong>Concepts:</strong>
+          Object-Oriented Programming, Responsive Web Design, UX/UI Design, API
+          Integration, Version Control, Debugging, Authentication &amp;
+          Authorization
+        </p>
       </section>
     </main>
   </body>

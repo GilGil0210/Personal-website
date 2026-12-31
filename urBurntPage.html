@@ -2,50 +2,324 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>urBurnt</title>
+
+    <title>urBurnt | Gilbert Young</title>
+
     <link rel="stylesheet" href="urBurntPage.css" />
   </head>
-  <body>
-    <section class="container">
-      <button onclick="window.history.back()" class="backBtn">Back</button>
-      <div class="leftContent">
-        <h1 class="title">unBurnt</h1>
-        <h2 class="subtitle">AI Cooking Assistant</h2>
-        <p>
-          Designed and developed a responsive AI cooking assistant website,
-          creating the user interface, visual design, and interactive experience
-          to showcase features such as real-time assistance, voice guidance, and
-          personalized cooking recommendations.
-        </p>
-        <div class="highlights">
-          <ul>
-            <li>Real-time assistant</li>
-            <li>Voice-guided cooking instructions</li>
-            <li>Personalized receipts recommendations</li>
-            <li>Nutrition tracking</li>
-          </ul>
+
+  <body id="top">
+    <!-- NAVIGATION -->
+    <header>
+      <a href="index.html" class="brand"> Gilbert Young </a>
+
+      <nav aria-label="Main">
+        <a href="index.html#work">Work</a>
+
+        <a href="index.html#about">About</a>
+
+        <a href="index.html#contact">Contact</a>
+
+        <a href="resume.html">Résumé</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- BACK BUTTON -->
+      <div class="back-container">
+        <a href="index.html#work" class="backBtn"> ← Back to projects </a>
+      </div>
+
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="leftContent">
+          <div class="project-category">Internship · 2026</div>
+
+          <h1>urBurnt<span>.</span></h1>
+
+          <h2 class="subtitle">AI Cooking Assistant</h2>
+
+          <p class="description">
+            Designing and developing a responsive website that introduces an
+            AI-powered cooking assistant, helping users discover recipes, plan
+            meals and cook with confidence.
+          </p>
+
+          <!-- PROJECT INFORMATION -->
+          <div class="project-details">
+            <div class="detail">
+              <h4>Role</h4>
+
+              <p>Web Developer Intern</p>
+            </div>
+
+            <div class="detail">
+              <h4>Timeline</h4>
+
+              <p>Jan – Jun 2026</p>
+            </div>
+
+            <div class="detail">
+              <h4>Location</h4>
+
+              <p>Toronto, Canada</p>
+            </div>
+
+            <div class="detail">
+              <h4>Focus</h4>
+
+              <p>Development & Design</p>
+            </div>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="actions">
+            <a
+              href="https://www.unburntapp.com/#how-it-works"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button"
+            >
+              Visit website
+            </a>
+
+            <a href="#overview" class="line"> Explore project </a>
+          </div>
         </div>
-        <div class="urBurnt_skills">
-          <button class="Figma">Figma</button>
-          <button class="HTML">HTML</button>
-          <button class="CSS">CSS</button>
-          <button class="TailwindCSS">TailwindCSS</button>
-          <button class="JavaScript">JavaScript</button>
-          <button class="DigitalMarketing">DigitalMarketing</button>
+
+        <!-- PHONE MOCKUP -->
+        <div class="imageWrapper">
+          <div class="background-shape"></div>
+
+          <img
+            src="urBurntPageImages/phone_demo.png"
+            alt="urBurnt cooking assistant mobile interface"
+          />
         </div>
-        <button
-          onclick="
-            window.location.href = 'https://www.unburntapp.com/#how-it-works'
-          "
-          class="visitwebsite"
+      </section>
+
+      <!-- PROJECT OVERVIEW -->
+      <section id="overview" class="split">
+        <div class="section-heading">
+          <h2>Project overview<span>.</span></h2>
+        </div>
+
+        <div class="section-content">
+          <p>
+            urBurnt is an AI-powered cooking assistant designed to make everyday
+            cooking more accessible, personalized and convenient.
+          </p>
+
+          <p>
+            The platform combines real-time cooking assistance, voice-guided
+            instructions, personalized recipe recommendations and nutrition
+            tracking.
+          </p>
+
+          <p>
+            My role focused on translating these capabilities into a website
+            that clearly communicates how the product works and what users can
+            accomplish with it.
+          </p>
+        </div>
+      </section>
+
+      <!-- MY CONTRIBUTIONS -->
+      <section class="contributions">
+        <h2>My contributions<span>.</span></h2>
+
+        <div class="contribution-grid">
+          <!-- FRONTEND DEVELOPMENT -->
+          <article class="contribution-card">
+            <h3>Frontend Development</h3>
+
+            <p>
+              Developed responsive web interfaces using HTML, CSS, JavaScript
+              and Tailwind CSS, supporting different screen sizes and devices.
+            </p>
+          </article>
+
+          <!-- UI UX DESIGN -->
+          <article class="contribution-card">
+            <h3>UI/UX Design</h3>
+
+            <p>
+              Translated Figma wireframes and prototypes into functional
+              webpages, maintaining consistent typography, layouts and visual
+              hierarchy.
+            </p>
+          </article>
+
+          <!-- INTERACTION DESIGN -->
+          <article class="contribution-card">
+            <h3>Interactive Experiences</h3>
+
+            <p>
+              Developed interactive website elements and refined navigation to
+              help visitors explore the cooking assistant's features and
+              understand the product.
+            </p>
+          </article>
+
+          <!-- DIGITAL MARKETING -->
+          <article class="contribution-card">
+            <h3>Digital Marketing</h3>
+
+            <p>
+              Supported digital marketing initiatives through content creation,
+              social media promotion and website content updates to strengthen
+              brand awareness.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- KEY FEATURES -->
+      <section class="split">
+        <div class="section-heading">
+          <h2>Key features<span>.</span></h2>
+        </div>
+
+        <div class="section-content">
+          <div class="feature">
+            <h3>Real-time AI assistance</h3>
+
+            <p>
+              Provides cooking support and answers questions while users prepare
+              meals.
+            </p>
+          </div>
+
+          <div class="feature">
+            <h3>Voice-guided cooking</h3>
+
+            <p>
+              Allows users to follow step-by-step cooking instructions
+              hands-free.
+            </p>
+          </div>
+
+          <div class="feature">
+            <h3>Personalized recipes</h3>
+
+            <p>
+              Recommends recipes based on individual preferences and dietary
+              needs.
+            </p>
+          </div>
+
+          <div class="feature">
+            <h3>Nutrition tracking</h3>
+
+            <p>
+              Helps users keep track of nutritional information associated with
+              their meals.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECHNOLOGIES -->
+      <section class="split">
+        <div class="section-heading">
+          <h2>Tools & skills<span>.</span></h2>
+        </div>
+
+        <div class="section-content">
+          <div class="tech-stack">
+            <span>HTML5</span>
+
+            <span>CSS3</span>
+
+            <span>JavaScript</span>
+
+            <span>Tailwind CSS</span>
+
+            <span>Figma</span>
+
+            <span>UI/UX Design</span>
+
+            <span>Responsive Design</span>
+
+            <span>Digital Marketing</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFLECTION -->
+      <section class="split">
+        <div class="section-heading">
+          <h2>What I learned<span>.</span></h2>
+        </div>
+
+        <div class="section-content">
+          <p>
+            Working at urBurnt gave me practical experience connecting frontend
+            development, product design and digital marketing.
+          </p>
+
+          <p>
+            I learned how design decisions influence the way users understand a
+            product and how important it is to maintain consistency between
+            design prototypes and the final implementation.
+          </p>
+
+          <p>
+            This experience strengthened my interest in building digital
+            products that combine software engineering, thoughtful design and
+            business objectives.
+          </p>
+        </div>
+      </section>
+
+      <!-- BOTTOM NAVIGATION -->
+      <section class="bottom-navigation">
+        <a href="index.html#work" class="backBtn"> ← All projects </a>
+
+        <a href="#top" class="backBtn"> Back to top ↑ </a>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <h2>Let's talk<span>.</span></h2>
+
+      <nav aria-label="Contact">
+        <a href="mailto:Hoyin0210@email.com"> Email </a>
+
+        <a
+          href="https://www.linkedin.com/in/gilbert-young-2b72b5359"
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          Visit Website
-        </button>
-      </div>
-      <div class="imageWrapper">
-        <img src="urBurntPageImages/phone_demo.png" />
-      </div>
-    </section>
+          LinkedIn
+        </a>
+
+        <a
+          href="https://github.com/GilGil0210"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="https://www.instagram.com/gilbert_lol____/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+      </nav>
+    </footer>
+
+    <!-- MOVING NAME ANIMATION -->
+    <div class="ticker" aria-hidden="true">
+      <div>Gilbert Young ✳ Gilbert Young ✳&nbsp;</div>
+
+      <div>Gilbert Young ✳ Gilbert Young ✳&nbsp;</div>
+    </div>
   </body>
 </html>
